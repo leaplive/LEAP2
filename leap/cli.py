@@ -1738,8 +1738,15 @@ def run(
         console.print("  [yellow]No experiments found.[/yellow] Add one with [cyan]leap new[/cyan] or [cyan]leap install[/cyan].")
 
     # ── Server start ──
+    # 0.0.0.0 / :: are bind addresses, not something a browser can navigate to —
+    # show localhost instead so the printed link is actually openable.
+    display_host = "localhost" if host in ("0.0.0.0", "::") else host
+    url = f"http://{display_host}:{port}"
     console.print()
-    console.print(f"  [bold green]\u25b6[/bold green]  [bold]http://{host}:{port}[/bold]  [dim]Press Ctrl+C to stop[/dim]")
+    # Explicit link= markup emits a real OSC 8 terminal hyperlink so the URL is
+    # clickable (cmd/ctrl-click) in supporting terminals — plain [bold] styling
+    # alone only makes it *look* like a link, it isn't actually clickable.
+    console.print(f"  [bold green]\u25b6[/bold green]  [bold link={url}]{url}[/]  [dim]Press Ctrl+C to stop[/dim]")
     console.print()
 
     # Suppress duplicate discovery logs from create_app lifespan
